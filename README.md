@@ -11,6 +11,12 @@
 
 This repository contains the source code of existing xApps which can be used as blueprints for further developments. Therefore, all of them are provided under the [MIT license](./LICENSE).
 
+> [!IMPORTANT]
+> **The xApps in this repository are demos, not production-ready code.** Review and harden an xApp before you use it with real users.
+> Data from `SDK.submit` comes from the end user's browser: the end user can read it and change it. In particular:
+> - Do not use [credit-card](./xapps/credit-card/) to collect real card data. It sends the card number and CVV in clear text into the conversation.
+> - Do not decide that a [stripe-payment](./xapps/stripe-payment/) payment succeeded from the xApp payload. Verify the Payment Intent with Stripe on the server side.
+
 You are subject to the terms of the third-party providers which you are connecting to when you use xApps. Cognigy cannot take responsibility for your use of the third-party services, systems or materials. Cognigy.AI xApps are licensed under the MIT license.
 
 ## Approval Process
