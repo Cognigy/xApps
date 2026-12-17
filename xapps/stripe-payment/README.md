@@ -1,5 +1,10 @@
 # Stripe Payment
 
+> [!CAUTION]
+> **Demo only. Before you use this xApp in production, verify the payment on the server side.**
+> The payment result reaches the Flow from the end user's browser. An end user can change it, for example with the browser developer tools, and submit `"status": "succeeded"` without paying.
+> Never decide whether an order, booking or service is paid from `input.data._cognigy._app.payload`. See [Verify the payment](#verify-the-payment).
+
 This xApp displays a Stripe Payment component that processes a valid payment behind the scenes without sharing sensitive information with Cognigy.AI. As soon as the payment was successfull, Cognigy.AI receives the payment intent object.
 
 **Requirements:**
@@ -71,8 +76,18 @@ The user can see the currently available payment options based on their payment 
 }
 ```
 
-The `status` can be used right after waiting for the xApp in order to let the user know about the results. Hence, one can use a [Lookup](https://docs.cognigy.com/ai/flow-nodes/logic/lookup/) Flow Node and check for `input.data._cognigy._app.payload.paymentIntent.status`:
+In a demo, you can use the `status` right after the xApp returns to tell the user the result, for example with a [Lookup](https://docs.cognigy.com/ai/flow-nodes/logic/lookup/) Flow Node on `input.data._cognigy._app.payload.paymentIntent.status`:
 
 <img src="./docs/paymentIntentStatusHandling.png" width="400">
+
+## Verify the payment
+
+The payload comes from the end user's browser and can be faked. Treat it only as a signal to check the payment yourself:
+
+1. When the Flow creates the Payment Intent, store its `id`, `amount` and `currency`, for example in the Context.
+2. After the xApp returns, retrieve that Payment Intent from Stripe on the server side. Use the Stripe Extension, or an HTTP Request Node with your **secret** key to `GET https://api.stripe.com/v1/payment_intents/{id}`. Use the `id` you stored, not the one from the payload.
+3. Accept the payment only if `status` is `succeeded` and `amount` and `currency` match the stored values.
+
+Better still, drive fulfilment from a [Stripe webhook](https://docs.stripe.com/webhooks) (`payment_intent.succeeded`) rather than from the conversation.
 
 For testing, one can use the official testing cards from Stripe: https://docs.stripe.com/testing 
