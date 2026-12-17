@@ -7,7 +7,7 @@
 > PCI DSS forbids storing the CVV after authorization, and this xApp would bring your Cognigy project into PCI DSS scope.
 >
 > To take real payments, use a payment provider's hosted fields, for example the [Stripe Payment](../stripe-payment/) xApp, or Cognigy Secure Forms.
-> The card data then never reaches Cognigy.
+> With provider-hosted fields, raw card data goes directly to the payment provider. Cognigy Secure Forms instead collects and temporarily stores it in the separate Cognigy PCI Vault.
 
 This xApp shows a credit card entry form, as a UI demo.
 
